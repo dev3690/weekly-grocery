@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7ed">
+  <title>Weekly Grocery and Meal Plan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Grocery + meals</p>
+    <h1>Weekly Grocery<br>and Meal Plan</h1>
+    <label class="week-label" for="weekLabel">Week</label>
+    <input id="weekLabel" class="week-input" type="text" autocomplete="off" aria-label="Week label">
+    <div id="syncBanner" class="banner banner-local" role="status" aria-live="polite">
+      <strong id="syncTitle">Local only — not connected</strong>
+      <span id="syncDetail">Changes are saved on this device only.</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar card" aria-label="Find and share">
+      <label for="searchInput">Search items and dishes</label>
+      <input id="searchInput" type="search" placeholder="Search daal, paneer, Patel…" autocomplete="off">
+      <div class="toolbar-actions">
+        <button id="copyListBtn" type="button" class="btn btn-primary">Copy shopping list</button>
+        <button id="clearCheckedBtn" type="button" class="btn btn-ghost">Clear checked items</button>
+      </div>
+      <p id="copyStatus" class="hint" role="status" aria-live="polite"></p>
+      <div class="counts" aria-live="polite">
+        <span id="regularCount"></span><span aria-hidden="true">·</span>
+        <span id="patelCount"></span><span aria-hidden="true">·</span>
+        <span id="dishCount"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="mealHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Planning to make</p>
+          <h2 id="mealHeading">This week's dishes</h2>
+        </div>
+      </div>
+      <form id="addDishForm" class="add-form">
+        <label class="sr-only" for="newDishName">New dish name</label>
+        <input id="newDishName" type="text" placeholder="Add a dish…" autocomplete="off" required>
+        <label class="sr-only" for="newDishDay">Day for new dish</label>
+        <select id="newDishDay" aria-label="Day for new dish"></select>
+        <label class="check-label"><input id="newDishTentative" type="checkbox"> Tentative</label>
+        <button type="submit" class="btn btn-primary">Add dish</button>
+      </form>
+      <div id="dishBoard"></div>
+      <p id="noDishes" class="empty" hidden>No dishes match your search.</p>
+    </section>
+
+    <section class="card" aria-labelledby="regularHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">To buy</p>
+          <h2 id="regularHeading">Regular</h2>
+        </div>
+        <span class="pill" id="regularPill"></span>
+      </div>
+      <form class="add-form" data-add-store="regular">
+        <label class="sr-only" for="newRegularName">New Regular item</label>
+        <input id="newRegularName" name="name" type="text" placeholder="Add Regular item…" autocomplete="off" required>
+        <label class="sr-only" for="newRegularQty">Quantity or note</label>
+        <input id="newRegularQty" name="qty" type="text" placeholder="Qty / note" autocomplete="off">
+        <label class="check-label"><input name="tentative" type="checkbox"> Tentative</label>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <ul id="regularList" class="item-list"></ul>
+      <p id="noRegular" class="empty" hidden>No Regular items match your search.</p>
+    </section>
+
+    <section class="card" aria-labelledby="patelHeading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">To buy</p>
+          <h2 id="patelHeading">Patel</h2>
+        </div>
+        <span class="pill" id="patelPill"></span>
+      </div>
+      <form class="add-form" data-add-store="patel">
+        <label class="sr-only" for="newPatelName">New Patel item</label>
+        <input id="newPatelName" name="name" type="text" placeholder="Add Patel item…" autocomplete="off" required>
+        <label class="sr-only" for="newPatelQty">Quantity or note</label>
+        <input id="newPatelQty" name="qty" type="text" placeholder="Qty / note" autocomplete="off">
+        <label class="check-label"><input name="tentative" type="checkbox"> Tentative</label>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <ul id="patelList" class="item-list"></ul>
+      <p id="noPatel" class="empty" hidden>No Patel items match your search.</p>
+    </section>
+
+    <footer>
+      <p>Anyone with this link can edit everything. Changes sync for everyone when connected.</p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
